@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid text-center">
+    <h1>Lista de Productos</h1>
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+        {%for product in products%}
+        <div class="card" style="width: 18rem;">
+            <img src="{{ product.Image }}" class="card-img-top" alt="{{ product.Title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.Title }}</h5>
+                <p class="card-text">{{ product.Description }}</p>
+                <p class="h4">${{ product.Price }}</p>
+                <a class="btn btn-primary">VER DETALLES</a>
+            </div>
+        </div>
+
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
